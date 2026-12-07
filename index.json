@@ -1,19 +1,5 @@
 {
   "schema": "rimu.registry/1",
-  "updatedAt": "2026-12-07T02:00:29.276Z",
-  "packs": [
-    {
-      "name": "Fallout The Deep Strip 1.7",
-      "author": "itzhaikyuu",
-      "version": "",
-      "gameVersion": "1.7.5005 rev1082",
-      "description": "Migrated from single-install RimWorld setup",
-      "mods": 229,
-      "file": "packs/itzhaikyuu/fallout-the-deep-strip-1-7-3a11027f.json",
-      "updatedAt": "2026-12-07T01:49:51.071Z",
-      "issue": 1,
-      "up": 0,
-      "down": 0
-    }
-  ]
+  "updatedAt": "2026-12-07T02:07:39.808Z",
+  "packs": []
 }

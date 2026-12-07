@@ -20,17 +20,22 @@ const MAX_PACKS_PER_AUTHOR = 100;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+// Outside Actions there is no output file, and writing to '/dev/null' is not a
+// no-op on Windows, so the helpers skip it entirely when it is unset.
+function writeOutput(text) {
+  const file = process.env.GITHUB_OUTPUT;
+  if (!file) return;
+  fs.appendFileSync(file, text);
+}
+
 function fail(message) {
   console.error(message);
-  fs.appendFileSync(process.env.GITHUB_OUTPUT ?? '/dev/null', `error=${message}\n`);
+  writeOutput(`error=${message}\n`);
   process.exitCode = 1;
 }
 
 function out(key, value) {
-  fs.appendFileSync(
-    process.env.GITHUB_OUTPUT ?? '/dev/null',
-    `${key}<<RIMU_END\n${value}\nRIMU_END\n`
-  );
+  writeOutput(`${key}<<RIMU_END\n${value}\nRIMU_END\n`);
 }
 
 function slugOf(name) {
@@ -106,7 +111,24 @@ async function readDocument(link) {
       ? `${url.toString()}.txt`
       : url.toString();
 
-  const text = await download(target);
+  // The workflow downloads with curl first, because dpaste's certificate chain
+  // hangs off a root that Node's bundled store does not carry. Node's own
+  // fetch remains as the fallback for any other link.
+  const local = String(process.env.DOCUMENT ?? '').trim();
+  if (local) {
+    let text;
+    try {
+      text = fs.readFileSync(local, 'utf8');
+    } catch {
+      throw new Error('The downloaded document could not be read.');
+    }
+    if (text.trim()) return checkedDocument(text);
+  }
+
+  return checkedDocument(await download(target));
+}
+
+function checkedDocument(text) {
   if (text.length > MAX_BYTES) throw new Error('The document is larger than 1 MB.');
   if (/^\s*<(!doctype|html)/i.test(text)) {
     throw new Error('The link opened a web page instead of a modpack document.');

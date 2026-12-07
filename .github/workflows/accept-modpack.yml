@@ -46,12 +46,30 @@ jobs:
             core.setOutput('author', context.payload.issue.user.login);
             core.setOutput('issue', String(context.payload.issue.number));
 
+      # curl, not Node: dpaste's chain ends at a root Node's bundled store does
+      # not trust, while curl uses the image's certificate store. If this fails,
+      # the script falls back to fetching the link itself and says why.
+      - name: Download the shared link
+        env:
+          LINK: ${{ steps.read.outputs.link }}
+        run: |
+          set -u
+          target="$LINK"
+          case "$LINK" in
+            https://dpaste.com/*|https://www.dpaste.com/*) target="${LINK}.txt" ;;
+          esac
+          code=$(curl -sS -L --max-time 30 --retry 3 --retry-delay 3 \
+            --output "$RUNNER_TEMP/pack.json" --write-out '%{http_code}' "$target" 2>/dev/null || true)
+          echo "curl answered ${code:-nothing}"
+          if [ "$code" != "200" ]; then rm -f "$RUNNER_TEMP/pack.json"; fi
+
       - name: Validate and add
         id: add
         env:
           LINK: ${{ steps.read.outputs.link }}
           AUTHOR: ${{ steps.read.outputs.author }}
           ISSUE: ${{ steps.read.outputs.issue }}
+          DOCUMENT: ${{ runner.temp }}/pack.json
         run: node scripts/accept-submission.mjs
 
       - name: Commit

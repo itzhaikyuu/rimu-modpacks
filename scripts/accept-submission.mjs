@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -176,44 +177,39 @@ function parseDocument(text) {
  * Fail early, in words the submitter can act on, when the workflow cannot push.
  *
  * Without this the job spends the submitter's link, validates the pack, and
- * only dies at `git push` with a raw 403. The repository setting overrides the
- * workflow's own `contents: write`.
+ * only dies at `git push` with a raw 403. The probe is a dry-run push to a
+ * throwaway ref: the server answers whether this token may write, and a dry run
+ * writes nothing. The API's `permissions.push` was not a reliable answer — it
+ * reported no write access on a repository whose Actions setting was already
+ * "Read and write".
  */
-async function assertCanWrite() {
-  const repo = String(process.env.GITHUB_REPOSITORY ?? '').trim();
-  const token = String(process.env.GITHUB_TOKEN ?? '').trim();
-  if (!repo || !token) return; // Running outside Actions.
+function assertCanWrite() {
+  if (!String(process.env.GITHUB_REPOSITORY ?? '').trim()) return; // Not in Actions.
 
-  let response;
   try {
-    response = await fetch(`https://api.github.com/repos/${repo}`, {
-      headers: {
-        Accept: 'application/vnd.github+json',
-        'User-Agent': USER_AGENT,
-        Authorization: `Bearer ${token}`,
-      },
-      signal: AbortSignal.timeout(15_000),
-    });
+    execFileSync(
+      'git',
+      ['push', '--dry-run', '--no-verify', 'origin', 'HEAD:refs/heads/rimu-permission-check'],
+      { cwd: root, stdio: 'pipe', encoding: 'utf8', timeout: 30_000 }
+    );
   } catch (error) {
+    const output = `${error?.stderr ?? ''}${error?.stdout ?? ''}`;
+    const line =
+      output
+        .split('\n')
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .find((part) => /permission|denied|403|protected|not allowed/i.test(part)) ??
+      output.trim().split('\n').pop() ??
+      'git reported no reason.';
     throw new Error(
-      `Could not ask GitHub whether the workflow may push: ${describeFetchError(error)}.`
-    );
-  }
-  if (!response.ok) {
-    throw new Error(
-      `GitHub answered HTTP ${response.status} while checking the workflow's write access.`
-    );
-  }
-  const body = await response.json();
-  if (body?.permissions && body.permissions.push !== true) {
-    throw new Error(
-      'This repository does not let the workflow write, so nothing could be saved. Set Settings → Actions → General → Workflow permissions to "Read and write", then reopen this issue.'
+      `This repository does not let the workflow write, so nothing could be saved (${line}). Set Settings → Actions → General → Workflow permissions to "Read and write", then reopen this issue.`
     );
   }
 }
 
 async function main() {
-  await assertCanWrite();
+  assertCanWrite();
 
   const author = String(process.env.AUTHOR ?? '').trim();
   if (!/^[A-Za-z0-9-]{1,39}$/.test(author)) {

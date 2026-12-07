@@ -109,7 +109,7 @@ jobs:
               process.env.OUTCOME === 'success'
                 ? duplicate
                   ? 'That exact pack is already in the list, so nothing changed.'
-                  : `Added to the shared list as \`${added}\`. It shows up in RIMU after the index is rebuilt.\n\nVotes are reactions on this issue: 👍 to recommend the pack, 👎 to warn about it.`
+                  : `Added to the shared list as \`${added}\`. It shows up in RIMU after the index is rebuilt.\n\nVotes are reactions on this issue: 👍 to recommend the pack, 👎 to warn about it.\n\nTo change it later, comment \`update <link>\` here with a fresh upload. To take it down, comment \`remove\`.`
                 : `This submission was not added: ${failure || 'the checks failed. See the workflow log.'}`;
             await github.rest.issues.createComment({
               owner: context.repo.owner,

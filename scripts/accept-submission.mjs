@@ -1,0 +1,163 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/**
+ * Validates a submitted `.rimu-modpack` document and writes it under
+ * `packs/<author>/`, then rebuilds `index.json`.
+ *
+ * Ownership is structural: the only path this script can write is inside the
+ * issue author's own folder, and an existing file is never replaced. Everything
+ * it adds also has to pass the same checks RIMU applies when importing, so a
+ * broken submission cannot reach a reader.
+ */
+
+const PACKAGE_ID = /^[a-z0-9._-]+$/i;
+const MODPACK_SCHEMA = 'rimu.modpack/1';
+const MAX_MODS = 1000;
+const MAX_BYTES = 1_000_000;
+const MAX_PACKS_PER_AUTHOR = 100;
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function fail(message) {
+  console.error(message);
+  fs.appendFileSync(process.env.GITHUB_OUTPUT ?? '/dev/null', `error=${message}\n`);
+  process.exitCode = 1;
+}
+
+function out(key, value) {
+  fs.appendFileSync(
+    process.env.GITHUB_OUTPUT ?? '/dev/null',
+    `${key}<<RIMU_END\n${value}\nRIMU_END\n`
+  );
+}
+
+function slugOf(name) {
+  return (
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 60) || 'modpack'
+  );
+}
+
+async function readDocument(link) {
+  let url;
+  try {
+    url = new URL(link);
+  } catch {
+    throw new Error('The issue does not contain a usable link.');
+  }
+  if (url.protocol !== 'https:') throw new Error('Only https links are accepted.');
+
+  // dpaste shows a page and serves the text at <url>.txt.
+  const target =
+    /^https:\/\/(www\.)?dpaste\.com\/[A-Za-z0-9]+$/.test(url.toString())
+      ? `${url.toString()}.txt`
+      : url.toString();
+
+  const response = await fetch(target, {
+    headers: { Accept: 'text/plain, application/json;q=0.9, */*;q=0.5' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) throw new Error(`The link answered HTTP ${response.status}.`);
+  const text = await response.text();
+  if (text.length > MAX_BYTES) throw new Error('The document is larger than 1 MB.');
+  if (/^\s*<(!doctype|html)/i.test(text)) {
+    throw new Error('The link opened a web page instead of a modpack document.');
+  }
+  return text;
+}
+
+function parseDocument(text) {
+  let doc;
+  try {
+    doc = JSON.parse(text);
+  } catch {
+    throw new Error('The document is not valid JSON.');
+  }
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+    throw new Error('The document is not a RIMU modpack.');
+  }
+  if (String(doc.schema ?? '').toLowerCase() !== MODPACK_SCHEMA) {
+    throw new Error(`Unsupported schema "${doc.schema ?? ''}".`);
+  }
+  const name = String(doc.name ?? '').trim();
+  if (!name) throw new Error('The modpack has no name.');
+  const mods = Array.isArray(doc.mods) ? doc.mods : [];
+  const usable = mods.filter(
+    (mod) =>
+      mod &&
+      typeof mod === 'object' &&
+      PACKAGE_ID.test(String(mod.packageId ?? '').trim())
+  );
+  if (usable.length === 0) throw new Error('The modpack lists no usable mods.');
+  if (usable.length > MAX_MODS) throw new Error('The modpack lists too many mods.');
+  return { name: name.slice(0, 120) };
+}
+
+async function main() {
+  const author = String(process.env.AUTHOR ?? '').trim();
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(author)) {
+    throw new Error('The issue author is not a GitHub user name.');
+  }
+  const link = String(process.env.LINK ?? '').trim();
+  if (!link) throw new Error('No link was found in the issue body.');
+
+  const text = await readDocument(link);
+  const { name } = parseDocument(text);
+
+  const folder = path.join(root, 'packs', author.toLowerCase());
+  const hash = (await import('node:crypto'))
+    .createHash('sha256')
+    .update(text)
+    .digest('hex')
+    .slice(0, 8);
+  const file = `${slugOf(name)}-${hash}.json`;
+  const target = path.join(folder, file);
+
+  if (fs.existsSync(target)) {
+    out('added', '');
+    out('duplicate', 'true');
+    console.log('That exact pack is already in the list.');
+    return;
+  }
+
+  const existing = fs.existsSync(folder) ? fs.readdirSync(folder).length : 0;
+  if (existing >= MAX_PACKS_PER_AUTHOR) {
+    throw new Error(
+      `@${author} already has ${existing} packs, which is the per-author limit.`
+    );
+  }
+
+  fs.mkdirSync(folder, { recursive: true });
+  // "wx" fails rather than replacing a file that appeared in the meantime.
+  fs.writeFileSync(target, text.endsWith('\n') ? text : `${text}\n`, {
+    encoding: 'utf-8',
+    flag: 'wx',
+  });
+
+  // Votes are reactions on the submission issue, so the number is kept beside
+  // the pack. The pack document itself is never touched after acceptance.
+  const issue = Number.parseInt(process.env.ISSUE ?? '', 10);
+  if (Number.isFinite(issue) && issue > 0) {
+    const { metaPathFor } = await import('./build-index.mjs');
+    fs.writeFileSync(
+      path.join(root, metaPathFor(`packs/${author.toLowerCase()}/${file}`)),
+      `${JSON.stringify({ issue, up: 0, down: 0 }, null, 2)}\n`,
+      'utf-8'
+    );
+  }
+
+  const { buildIndex } = await import('./build-index.mjs');
+  buildIndex(root);
+
+  out('added', `packs/${author.toLowerCase()}/${file}`);
+  out('duplicate', 'false');
+  console.log(`Added packs/${author.toLowerCase()}/${file}`);
+}
+
+main().catch((err) => fail(err.message));

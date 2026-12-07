@@ -36,9 +36,12 @@ packs/<author>/<name>-<hash>.json            one pack, exactly as uploaded
 packs/<author>/<name>-<hash>.json.meta.json  its issue number and vote counts
 index.json                                   what the app reads
 scripts/accept-submission.mjs                checks and files one submission
+scripts/manage-pack.mjs                      applies "update" and "remove" commands
+scripts/packs-for-issue.mjs                  finds the packs one issue owns
+scripts/write-access.mjs                     fails early when the job cannot push
 scripts/collect-votes.mjs                    counts reactions into the index
 scripts/build-index.mjs                      rebuilds index.json from packs/
-.github/workflows/accept-modpack.yml         runs the three above
+.github/workflows/accept-modpack.yml         runs all of the above
 .github/ISSUE_TEMPLATE/submit-modpack.md     the form RIMU links to
 ```
 
@@ -49,8 +52,18 @@ uploaded.
 `index.json` is produced by the workflow. Nothing in this repository needs to be
 run by hand.
 
-## Removing a pack
+## Updating or removing your pack
 
-Packs are not deleted automatically. Ask in your submission issue and the
-maintainer removes the file and rebuilds `index.json`. Only the pack you asked
-about is touched.
+Comment on the issue that submitted your pack. Only that issue's author, or a
+maintainer, can do this, and only the pack belonging to that issue is touched.
+
+- `remove` (or `delete`, `unlist`, `withdraw`) deletes the pack and its sidecar,
+  rebuilds `index.json`, and closes the issue.
+- `update <link>` replaces it with a fresh upload. The new document is downloaded
+  and checked exactly like a submission; only if it passes are the old files
+  removed, so a broken link cannot take the existing pack down with it. Votes
+  restart from zero, since they belong to the issue, and the next count restores
+  whatever reactions the issue still has.
+
+Either command replies on the issue with what happened. This also comes from the
+workflow, so nothing here needs to be run by hand.

@@ -125,7 +125,9 @@ jobs:
             });
 
   votes:
-    if: github.event_name != 'issues'
+    # Schedule and manual dispatch only: comments belong to the manage job,
+    # and a votes run on every comment would rebuild counts for nothing.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -150,3 +152,132 @@ jobs:
             git commit -m "Update shared list votes"
             git push
           fi
+  # An author can take their pack down or replace it by commenting on the issue
+  # that submitted it: `remove`, or `update <link>`. The job runs only for that
+  # issue's author or someone with write access, and scripts/manage-pack.mjs
+  # checks the same rule again with the numbers GitHub hands it.
+  manage:
+    if: |
+      github.event_name == 'issue_comment' &&
+      github.event.issue.pull_request == null &&
+      (github.event.comment.user.login == github.event.issue.user.login ||
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Read the command
+        id: read
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = String(context.payload.comment.body || '').trim();
+            const word = (body.split(/\s+/)[0] || '')
+              .toLowerCase()
+              .replace(/[.!:,]+$/, '');
+            const command = ['remove', 'delete', 'unlist', 'withdraw'].includes(word)
+              ? 'remove'
+              : ['update', 'replace'].includes(word)
+                ? 'update'
+                : '';
+            const link = (body.match(/https:\/\/[^\s<>()]+/) || [])[0] || '';
+            core.setOutput('command', command);
+            core.setOutput('link', link);
+
+      # Same reason as the submission job: curl, not Node, for dpaste's chain.
+      - name: Download the new link
+        if: steps.read.outputs.command == 'update' && steps.read.outputs.link != ''
+        env:
+          LINK: ${{ steps.read.outputs.link }}
+        run: |
+          set -u
+          target="$LINK"
+          case "$LINK" in
+            https://dpaste.com/*|https://www.dpaste.com/*) target="${LINK}.txt" ;;
+          esac
+          code=$(curl -sS -L --max-time 30 --retry 3 --retry-delay 3 \
+            --output "$RUNNER_TEMP/pack.json" --write-out '%{http_code}' "$target" 2>/dev/null || true)
+          echo "curl answered ${code:-nothing}"
+          echo "DOWNLOAD_STATUS=${code:-}" >> "$GITHUB_ENV"
+
+      - name: Update or remove
+        id: manage
+        if: steps.read.outputs.command != ''
+        env:
+          COMMAND: ${{ steps.read.outputs.command }}
+          LINK: ${{ steps.read.outputs.link }}
+          ISSUE: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          ACTOR: ${{ github.event.comment.user.login }}
+          ASSOCIATION: ${{ github.event.comment.author_association }}
+          DOCUMENT: ${{ runner.temp }}/pack.json
+        run: node scripts/manage-pack.mjs
+
+      - name: Commit
+        if: steps.manage.outcome == 'success'
+        env:
+          AUTHOR: ${{ github.event.issue.user.login }}
+          COMMAND: ${{ steps.read.outputs.command }}
+        run: |
+          git config user.name "RIMU registry bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to change."
+          else
+            word="Update"
+            if [ "$COMMAND" = "remove" ]; then word="Remove"; fi
+            git commit -m "${word} modpack from @${AUTHOR}"
+            git push
+          fi
+
+      - name: Reply
+        if: always() && steps.read.outputs.command != ''
+        uses: actions/github-script@v7
+        env:
+          COMMAND: ${{ steps.read.outputs.command }}
+          OUTCOME: ${{ steps.manage.outcome }}
+          REMOVED: ${{ steps.manage.outputs.removed }}
+          ADDED: ${{ steps.manage.outputs.added }}
+          DUPLICATE: ${{ steps.manage.outputs.duplicate }}
+          FAILURE: ${{ steps.manage.outputs.error }}
+        with:
+          script: |
+            const command = process.env.COMMAND;
+            const removed = process.env.REMOVED || '';
+            const added = process.env.ADDED || '';
+            const duplicate = process.env.DUPLICATE === 'true';
+            const failure = process.env.FAILURE || '';
+            let body;
+            if (process.env.OUTCOME !== 'success') {
+              body =
+                command === 'remove'
+                  ? `Nothing was removed: ${failure || 'see the workflow log.'}`
+                  : `The pack was not updated: ${failure || 'see the workflow log.'}`;
+            } else if (command === 'remove') {
+              body = removed
+                ? `Removed \`${removed}\` from the list. Nothing else was touched.`
+                : 'No pack in the list belongs to this issue, so nothing was removed.';
+            } else {
+              body = duplicate
+                ? 'That pack is already exactly what the list has, so nothing changed.'
+                : `Updated. The list now serves \`${added}\`.`;
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+            if (command === 'remove' && process.env.OUTCOME === 'success' && removed) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                state: 'closed',
+              });
+            }

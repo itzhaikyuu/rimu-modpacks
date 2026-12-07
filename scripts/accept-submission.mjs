@@ -43,6 +43,54 @@ function slugOf(name) {
   );
 }
 
+const USER_AGENT =
+  'RIMU-registry/1 (+https://github.com/itzhaikyuu/Rimworld-Intuitive-Mod-Updater)';
+
+function describeFetchError(error) {
+  const cause = error?.cause?.code ?? error?.cause?.message ?? '';
+  const message = error?.message ?? 'request failed';
+  return cause ? `${message} (${cause})` : message;
+}
+
+/**
+ * Download the shared document, retrying short-lived failures.
+ *
+ * Paste hosts rate-limit and, from shared CI addresses, sometimes refuse the
+ * connection outright. "fetch failed" alone told the submitter nothing, so the
+ * cause is carried into the message and a 429 or 5xx gets two more tries.
+ */
+async function download(target) {
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(target, {
+        headers: {
+          Accept: 'text/plain, application/json;q=0.9, */*;q=0.5',
+          'User-Agent': USER_AGENT,
+        },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (response.status === 429 || response.status >= 500) {
+        lastError = new Error(`The link answered HTTP ${response.status}.`);
+      } else if (!response.ok) {
+        throw new Error(`The link answered HTTP ${response.status}.`);
+      } else {
+        return await response.text();
+      }
+    } catch (error) {
+      if (error instanceof Error && /^The link answered HTTP/.test(error.message)) {
+        throw error;
+      }
+      lastError = error;
+    }
+    if (attempt < 3) {
+      await new Promise((resolve) => setTimeout(resolve, attempt * 3_000));
+    }
+  }
+  throw new Error(`The link could not be downloaded: ${describeFetchError(lastError)}.`);
+}
+
 async function readDocument(link) {
   let url;
   try {
@@ -58,13 +106,7 @@ async function readDocument(link) {
       ? `${url.toString()}.txt`
       : url.toString();
 
-  const response = await fetch(target, {
-    headers: { Accept: 'text/plain, application/json;q=0.9, */*;q=0.5' },
-    redirect: 'follow',
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (!response.ok) throw new Error(`The link answered HTTP ${response.status}.`);
-  const text = await response.text();
+  const text = await download(target);
   if (text.length > MAX_BYTES) throw new Error('The document is larger than 1 MB.');
   if (/^\s*<(!doctype|html)/i.test(text)) {
     throw new Error('The link opened a web page instead of a modpack document.');

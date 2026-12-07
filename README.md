@@ -59,11 +59,14 @@ maintainer, can do this, and only the pack belonging to that issue is touched.
 
 - `remove` (or `delete`, `unlist`, `withdraw`) deletes the pack and its sidecar,
   rebuilds `index.json`, and closes the issue.
-- `update <link>` replaces it with a fresh upload. The new document is downloaded
-  and checked exactly like a submission; only if it passes are the old files
-  removed, so a broken link cannot take the existing pack down with it. Votes
-  restart from zero, since they belong to the issue, and the next count restores
-  whatever reactions the issue still has.
+- `update` re-reads the link already on the issue. That address serves the
+  newest revision of your gist, so editing the gist (its page is in the issue
+  body) and then commenting `update` is the whole update. `update <link>` works
+  too if you would rather send a new address. The document is checked exactly
+  like a submission, and only if it passes are the old files removed, so a bad
+  document cannot take the existing pack down with it. Votes restart from zero,
+  since they belong to the issue, and the next count restores whatever
+  reactions it still has.
 
 Either command replies on the issue with what happened. This also comes from the
 workflow, so nothing here needs to be run by hand.

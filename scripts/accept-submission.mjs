@@ -65,11 +65,24 @@ function describeFetchError(error) {
  * connection outright. "fetch failed" alone told the submitter nothing, so the
  * cause is carried into the message and a 429 or 5xx gets two more tries.
  */
+/**
+ * The address to fetch, with a cache-buster for gist content.
+ *
+ * A gist's raw address is fronted by a CDN that keeps it for five minutes, so
+ * an author who edits their gist and comments `update` straight away would have
+ * the old revision read back to them. A changing query string makes the CDN
+ * miss and serve the revision that is on the gist now.
+ */
+function freshUrl(target) {
+  if (!/^https:\/\/gist\.githubusercontent\.com\//i.test(target)) return target;
+  return `${target}${target.includes('?') ? '&' : '?'}rimu=${Date.now()}`;
+}
+
 async function download(target) {
   let lastError = null;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      const response = await fetch(target, {
+      const response = await fetch(freshUrl(target), {
         headers: {
           Accept: 'text/plain, application/json;q=0.9, */*;q=0.5',
           'User-Agent': USER_AGENT,

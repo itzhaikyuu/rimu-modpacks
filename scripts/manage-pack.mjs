@@ -75,9 +75,17 @@ async function main() {
     return;
   }
 
-  const link = String(process.env.LINK ?? '').trim();
+  // No link needed: the issue already points at the author's gist, and that
+  // address serves the newest revision, so editing the gist is the update.
+  let link = String(process.env.LINK ?? '').trim();
   if (!link) {
-    throw new Error('Send the new link in the same comment: `update <link>`');
+    const body = String(process.env.ISSUE_BODY ?? '');
+    link = (body.match(/https:\/\/[^\s<>()]+/) || [])[0] || '';
+  }
+  if (!link) {
+    throw new Error(
+      'There is no link to read: put the new one in the comment (`update <link>`).'
+    );
   }
 
   // The accept script owns validation, the per-author limit and the index
@@ -85,7 +93,9 @@ async function main() {
   execFileSync(process.execPath, [path.join(root, 'scripts', 'accept-submission.mjs')], {
     cwd: root,
     stdio: 'inherit',
-    env: { ...process.env, REPLACE: '1' },
+    // The link may have come from the issue rather than the comment, so the
+    // child is handed the resolved one.
+    env: { ...process.env, LINK: link, REPLACE: '1' },
   });
 }
 

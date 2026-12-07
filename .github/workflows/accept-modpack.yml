@@ -214,6 +214,7 @@ jobs:
           AUTHOR: ${{ github.event.issue.user.login }}
           ACTOR: ${{ github.event.comment.user.login }}
           ASSOCIATION: ${{ github.event.comment.author_association }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
           DOCUMENT: ${{ runner.temp }}/pack.json
         run: node scripts/manage-pack.mjs
 

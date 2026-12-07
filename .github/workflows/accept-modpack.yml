@@ -33,7 +33,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Read the submission
         id: read
@@ -61,7 +61,12 @@ jobs:
           code=$(curl -sS -L --max-time 30 --retry 3 --retry-delay 3 \
             --output "$RUNNER_TEMP/pack.json" --write-out '%{http_code}' "$target" 2>/dev/null || true)
           echo "curl answered ${code:-nothing}"
-          if [ "$code" != "200" ]; then rm -f "$RUNNER_TEMP/pack.json"; fi
+          echo "DOWNLOAD_STATUS=${code:-}" >> "$GITHUB_ENV"
+          if [ "$code" != "200" ]; then
+            echo "The reply began with:"
+            head -c 200 "$RUNNER_TEMP/pack.json" 2>/dev/null || true
+            echo
+          fi
 
       - name: Validate and add
         id: add

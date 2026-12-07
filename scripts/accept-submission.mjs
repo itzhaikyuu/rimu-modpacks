@@ -115,17 +115,26 @@ async function readDocument(link) {
   // hangs off a root that Node's bundled store does not carry. Node's own
   // fetch remains as the fallback for any other link.
   const local = String(process.env.DOCUMENT ?? '').trim();
-  if (local) {
+  const status = String(process.env.DOWNLOAD_STATUS ?? '').trim();
+
+  if (local && (!status || status === '200')) {
     let text;
     try {
       text = fs.readFileSync(local, 'utf8');
-    } catch {
-      throw new Error('The downloaded document could not be read.');
+    } catch (error) {
+      throw new Error(
+        `The downloaded document could not be read${status ? ` (HTTP ${status})` : ''}: ${error.message}`
+      );
     }
-    if (text.trim()) return checkedDocument(text);
+    return checkedDocument(text);
   }
 
-  return checkedDocument(await download(target));
+  try {
+    return checkedDocument(await download(target));
+  } catch (error) {
+    const note = status && status !== '200' ? ` The download step answered HTTP ${status}.` : '';
+    throw new Error(`${String(error.message).replace(/\.$/, '')}.${note}`);
+  }
 }
 
 function checkedDocument(text) {

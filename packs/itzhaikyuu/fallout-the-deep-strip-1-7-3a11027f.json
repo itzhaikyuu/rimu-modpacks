@@ -1,0 +1,1395 @@
+{
+  "schema": "rimu.modpack/1",
+  "id": "fallout-the-deep-strip-1-7",
+  "name": "Fallout The Deep Strip 1.7",
+  "version": "",
+  "gameVersion": "1.7.5005 rev1082",
+  "description": "Migrated from single-install RimWorld setup",
+  "author": "",
+  "mods": [
+    {
+      "workshopId": "2009463077",
+      "packageId": "brrainz.harmony",
+      "name": "Harmony"
+    },
+    {
+      "workshopId": "2599942235",
+      "packageId": "telardo.dragselect",
+      "name": "DragSelect"
+    },
+    {
+      "workshopId": "818773962",
+      "packageId": "unlimitedhugs.hugslib",
+      "name": "HugsLib"
+    },
+    {
+      "workshopId": "2630967456",
+      "packageId": "echofoxtrot.acceptablebarracks",
+      "name": "Acceptable Barracks"
+    },
+    {
+      "workshopId": "730936602",
+      "packageId": "brrainz.achtung",
+      "name": "Achtung!"
+    },
+    {
+      "workshopId": "3400037215",
+      "packageId": "adaptive.primitivestorage",
+      "name": "Adaptive Primitive Storage"
+    },
+    {
+      "workshopId": "3033901359",
+      "packageId": "adaptive.storage.framework",
+      "name": "Adaptive Storage Framework"
+    },
+    {
+      "workshopId": "3844258762",
+      "packageId": "worldleader.allowtool",
+      "name": "Allow Tool - 1.7 Fix (Continued)"
+    },
+    {
+      "workshopId": "3316062206",
+      "packageId": "xmb.ancienturbanruins.mo",
+      "name": "Ancient urban ruins"
+    },
+    {
+      "workshopId": "3652630316",
+      "packageId": "luved.animaltraits",
+      "name": "Animal Traits System"
+    },
+    {
+      "workshopId": "3478462020",
+      "packageId": "nightmare.aquariums",
+      "name": "Aquariums!"
+    },
+    {
+      "workshopId": "1195427067",
+      "packageId": "com.bymarcin.architecticons",
+      "name": "Architect Icons"
+    },
+    {
+      "workshopId": "3697920753",
+      "packageId": "mrk.architectmenuoptimizer",
+      "name": "Architect Menu Optimizer"
+    },
+    {
+      "workshopId": "3807049445",
+      "packageId": "ziom.arsenalcore",
+      "name": "Arsenal - Core"
+    },
+    {
+      "workshopId": "3827624786",
+      "packageId": "ziom.arsenalfalloutnv",
+      "name": "Arsenal - Fallout NV Weapon Pack"
+    },
+    {
+      "workshopId": "",
+      "packageId": "arsenalnv.fcp.fip.patch",
+      "name": "Arsenal New Vegas - FCP &amp; FIP Integration Patch"
+    },
+    {
+      "workshopId": "3776015553",
+      "packageId": "astryl.asabovesobelow2",
+      "name": "As above, So below II"
+    },
+    {
+      "workshopId": "3520167264",
+      "packageId": "defi.autocutblight",
+      "name": "Auto-Cut Blight - 1.6"
+    },
+    {
+      "workshopId": "3563882422",
+      "packageId": "ferny.betterarchitect",
+      "name": "Better Architect Menu"
+    },
+    {
+      "workshopId": "2572683272",
+      "packageId": "nephlite.advexplosions",
+      "name": "Better Explosions"
+    },
+    {
+      "workshopId": "3539609975",
+      "packageId": "chaoticenrico.bettertrees",
+      "name": "Better Trees"
+    },
+    {
+      "workshopId": "2961752749",
+      "packageId": "darknote.bunkbeds",
+      "name": "Bunk Beds"
+    },
+    {
+      "workshopId": "3509487668",
+      "packageId": "orion.cashregister",
+      "name": "Cash Register (Continued)"
+    },
+    {
+      "workshopId": "3523235444",
+      "packageId": "kt.chillout",
+      "name": "Chill the Fork Out"
+    },
+    {
+      "workshopId": "3061095040",
+      "packageId": "ih.clean.textures.soil",
+      "name": "Clean Textures - Less Grass"
+    },
+    {
+      "workshopId": "2016331497",
+      "packageId": "caesarv6.damageindicators",
+      "name": "Damage Indicators [1.7]"
+    },
+    {
+      "workshopId": "3523205869",
+      "packageId": "kt.prioritizeresearch",
+      "name": "Do Your F****** Research"
+    },
+    {
+      "workshopId": "836308268",
+      "packageId": "dubwise.dubsbadhygiene",
+      "name": "Dubs Bad Hygiene"
+    },
+    {
+      "workshopId": "1446523594",
+      "packageId": "dubwise.dubsmintmenus",
+      "name": "Dubs Mint Menus"
+    },
+    {
+      "workshopId": "1662119905",
+      "packageId": "dubwise.dubsmintminimap",
+      "name": "Dubs Mint Minimap"
+    },
+    {
+      "workshopId": "2038874626",
+      "packageId": "dubwise.dubsperformanceanalyzer.steam",
+      "name": "Dubs Performance Analyzer"
+    },
+    {
+      "workshopId": "1127530465",
+      "packageId": "dubwise.rimatomics",
+      "name": "Dubs Rimatomics"
+    },
+    {
+      "workshopId": "833899765",
+      "packageId": "dubwise.dubsskylights",
+      "name": "Dubs Skylights"
+    },
+    {
+      "workshopId": "2595600333",
+      "packageId": "yeffscry.fallout3radiosongs",
+      "name": "Fallout 3 Radio Songs"
+    },
+    {
+      "workshopId": "2585935328",
+      "packageId": "yeffscry.fallout3soundtrack",
+      "name": "Fallout 3 Soundtrack"
+    },
+    {
+      "workshopId": "3676983609",
+      "packageId": "emoeco.mod.fo4musicpack",
+      "name": "Fallout 4 Diamond City Radio"
+    },
+    {
+      "workshopId": "2588004971",
+      "packageId": "yeffscry.fallout4soundtrack",
+      "name": "Fallout 4 Soundtrack"
+    },
+    {
+      "workshopId": "2595601051",
+      "packageId": "yeffscry.falloutnvradiosongs",
+      "name": "Fallout New Vegas Radio Songs"
+    },
+    {
+      "workshopId": "2947378922",
+      "packageId": "onesandzeros.falloutmusic",
+      "name": "Fallout Radio"
+    },
+    {
+      "workshopId": "3261284554",
+      "packageId": "atlas.fallouttraits",
+      "name": "Fallout Traits Continued"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.animals",
+      "name": "FCP - Animals"
+    },
+    {
+      "workshopId": "3590034301",
+      "packageId": "rick.fcp.ballisticweapons",
+      "name": "FCP - Ballistic Weapons"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.bos",
+      "name": "FCP - Brotherhood of Steel"
+    },
+    {
+      "workshopId": "3590026059",
+      "packageId": "rick.fcp.legion",
+      "name": "FCP - Caesars Legion"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.chems",
+      "name": "FCP - Chems"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.coa",
+      "name": "FCP - Children of Atom"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.enclave",
+      "name": "FCP - The Enclave"
+    },
+    {
+      "workshopId": "3590041149",
+      "packageId": "rick.fcp.energyweapons",
+      "name": "FCP - Energy Weapons"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.explosiveweapons",
+      "name": "FCP - Explosive Weapons"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.followers",
+      "name": "FCP - Followers of the Apocalypse"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.ghouls",
+      "name": "FCP - Ghouls"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.greatkhans",
+      "name": "FCP - Great Khans"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.institute",
+      "name": "FCP - The Institute"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.lore",
+      "name": "FCP - Lore"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.markedmen",
+      "name": "FCP - Marked Men"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.meleeweapons",
+      "name": "FCP - Melee Weapons"
+    },
+    {
+      "workshopId": "3590019051",
+      "packageId": "rick.fcp.ncr",
+      "name": "FCP - New California Republic"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.nukacola",
+      "name": "FCP - Nuka Cola"
+    },
+    {
+      "workshopId": "3590048701",
+      "packageId": "rick.fcp.plants",
+      "name": "FCP - Plants"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.powerarmor",
+      "name": "FCP - Power Armors"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.prewarfood",
+      "name": "FCP - Pre-War Food"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.raiders",
+      "name": "FCP - Raiders"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.railroad",
+      "name": "FCP - The Railroad"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.slavers",
+      "name": "FCP - Slavers"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.core.tools",
+      "name": "FCP - Tools"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.unarmedweapons",
+      "name": "FCP - Unarmed Weapons"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.wastelandfood",
+      "name": "FCP - Wasteland Food"
+    },
+    {
+      "workshopId": "",
+      "packageId": "rick.fcp.wastelanders",
+      "name": "FCP - Wastelanders"
+    },
+    {
+      "workshopId": "3592202704",
+      "packageId": "fip.arktos",
+      "name": "FIP - Arktos"
+    },
+    {
+      "workshopId": "3760676309",
+      "packageId": "fip.sunset",
+      "name": "FIP - Big MT"
+    },
+    {
+      "workshopId": "3760683002",
+      "packageId": "fip.corvega",
+      "name": "FIP - Corvega"
+    },
+    {
+      "workshopId": "3592202124",
+      "packageId": "fip.donaustahl",
+      "name": "FIP - Donaustahl"
+    },
+    {
+      "workshopId": "3760677126",
+      "packageId": "fip.futuretec",
+      "name": "FIP - Future-Tec"
+    },
+    {
+      "workshopId": "3698413567",
+      "packageId": "fip.greenway",
+      "name": "FIP - Greenway"
+    },
+    {
+      "workshopId": "3665532846",
+      "packageId": "fip.hhtools",
+      "name": "FIP - H&amp;H Tools"
+    },
+    {
+      "workshopId": "3698412697",
+      "packageId": "fip.hubris",
+      "name": "FIP - Hubris"
+    },
+    {
+      "workshopId": "3700613098",
+      "packageId": "fip.lucky38",
+      "name": "FIP - Lucky 38"
+    },
+    {
+      "workshopId": "3700612546",
+      "packageId": "fip.poseidon",
+      "name": "FIP - Poseidon"
+    },
+    {
+      "workshopId": "3688034883",
+      "packageId": "fip.repconn",
+      "name": "FIP - Repconn"
+    },
+    {
+      "workshopId": "3563825876",
+      "packageId": "fip.robco",
+      "name": "FIP - RobCo"
+    },
+    {
+      "workshopId": "3592202407",
+      "packageId": "fip.westtek",
+      "name": "FIP - WestTek"
+    },
+    {
+      "workshopId": "3687522435",
+      "packageId": "fip.whitespring",
+      "name": "FIP - Whitespring"
+    },
+    {
+      "workshopId": "3509488152",
+      "packageId": "orion.gastronomy",
+      "name": "Gastronomy (Continued)"
+    },
+    {
+      "workshopId": "1678847247",
+      "packageId": "telefonmast.graphicssettings",
+      "name": "Graphics Settings"
+    },
+    {
+      "workshopId": "3534699220",
+      "packageId": "andromeda.helpmebuild",
+      "name": "Help me build"
+    },
+    {
+      "workshopId": "2992224079",
+      "packageId": "adamas.hospital",
+      "name": "Hospital"
+    },
+    {
+      "workshopId": "3509486825",
+      "packageId": "orion.hospitality",
+      "name": "Hospitality (Continued)"
+    },
+    {
+      "workshopId": "2939292644",
+      "packageId": "adamas.hospitalitycasino",
+      "name": "Hospitality: Casino"
+    },
+    {
+      "workshopId": "2971831654",
+      "packageId": "adamas.hospitalityspa",
+      "name": "Hospitality: Spa"
+    },
+    {
+      "workshopId": "2952321484",
+      "packageId": "adamas.storefront",
+      "name": "Hospitality: Storefront"
+    },
+    {
+      "workshopId": "3014885065",
+      "packageId": "adamas.vendingmachines",
+      "name": "Hospitality: Vending machines"
+    },
+    {
+      "workshopId": "1516158345",
+      "packageId": "jaxe.bubbles",
+      "name": "Interaction Bubbles"
+    },
+    {
+      "workshopId": "2584269293",
+      "packageId": "juanlopez2008.lightsout",
+      "name": "LightsOut"
+    },
+    {
+      "workshopId": "3535481557",
+      "packageId": "ilyvion.loadingprogress",
+      "name": "Loading Progress"
+    },
+    {
+      "workshopId": "3532608331",
+      "packageId": "lwm.deepstorage",
+      "name": "LWM's Deep Storage"
+    },
+    {
+      "workshopId": "2800857642",
+      "packageId": "m00nl1ght.mappreview",
+      "name": "Map Preview"
+    },
+    {
+      "workshopId": "3585375106",
+      "packageId": "gondragon.mechanoidwaiter",
+      "name": "Mechanoid Waiter"
+    },
+    {
+      "workshopId": "3773448562",
+      "packageId": "andromeda.milkyway",
+      "name": "Milky Way"
+    },
+    {
+      "workshopId": "3769804600",
+      "packageId": "rabiosus.minesight",
+      "name": "Mine Sight"
+    },
+    {
+      "workshopId": "717575199",
+      "packageId": "haplo.miscellaneous.training",
+      "name": "Misc. Training"
+    },
+    {
+      "workshopId": "2379076640",
+      "packageId": "mlie.morefactioninteraction",
+      "name": "More Faction Interaction (Continued)"
+    },
+    {
+      "workshopId": "3356249192",
+      "packageId": "masterpnj.multidoctor",
+      "name": "Multi-Doctor Surgery"
+    },
+    {
+      "workshopId": "3204176859",
+      "packageId": "nightmare.museums",
+      "name": "Museums"
+    },
+    {
+      "workshopId": "3328729902",
+      "packageId": "andromeda.nicehealthtab",
+      "name": "Nice Health Tab"
+    },
+    {
+      "workshopId": "3609897594",
+      "packageId": "andromeda.niceinventorytab",
+      "name": "Nice Inventory Tab"
+    },
+    {
+      "workshopId": "3685058533",
+      "packageId": "andromeda.niceplantsmenu",
+      "name": "Nice Plants Menu"
+    },
+    {
+      "workshopId": "3047049650",
+      "packageId": "nightmare.core",
+      "name": "Nightmare Core"
+    },
+    {
+      "workshopId": "1923990111",
+      "packageId": "unon.noburnmetal",
+      "name": "No Burn Metal"
+    },
+    {
+      "workshopId": "3837776220",
+      "packageId": "sze.pickupandhaul.1.7",
+      "name": "Pick Up And Haul 1.7"
+    },
+    {
+      "workshopId": "3590863552",
+      "packageId": "ferny.progressioneducation",
+      "name": "Progression: Education"
+    },
+    {
+      "workshopId": "3265298940",
+      "packageId": "ferny.progressionhospitality",
+      "name": "Progression: Hospitality"
+    },
+    {
+      "workshopId": "3513846773",
+      "packageId": "dawnsglow.qualcolor",
+      "name": "Quality Colors (Continued)"
+    },
+    {
+      "workshopId": "3262718980",
+      "packageId": "rebuild.cotr.doorsandcorners",
+      "name": "ReBuild: Doors and Corners"
+    },
+    {
+      "workshopId": "3237638097",
+      "packageId": "reel.expanded.storage",
+      "name": "Reel's Expanded Storage"
+    },
+    {
+      "workshopId": "3526354009",
+      "packageId": "memegoddess.replacestuff",
+      "name": "Replace Stuff - Continued"
+    },
+    {
+      "workshopId": "3492739424",
+      "packageId": "chaoticenrico.researchpapers",
+      "name": "Research Papers"
+    },
+    {
+      "workshopId": "3570625182",
+      "packageId": "kathanon.researchqueue",
+      "name": "Research Queue"
+    },
+    {
+      "workshopId": "1321849735",
+      "packageId": "dubwise.rimefeller",
+      "name": "Rimefeller"
+    },
+    {
+      "workshopId": "3767949538",
+      "packageId": "font.rimesis",
+      "name": "Rimesis"
+    },
+    {
+      "workshopId": "3817820660",
+      "packageId": "forti.rimmarket",
+      "name": "RimMarket"
+    },
+    {
+      "workshopId": "725949967",
+      "packageId": "rimsenal.hair",
+      "name": "Rimsenal - Hair pack"
+    },
+    {
+      "workshopId": "3225120958",
+      "packageId": "zal.spaceports",
+      "name": "Rimsential - Spaceports (Continued)"
+    },
+    {
+      "workshopId": "3562365100",
+      "packageId": "memegoddess.runandgun",
+      "name": "RunAndGun - Continued"
+    },
+    {
+      "workshopId": "3234938357",
+      "packageId": "alias.setupcamp",
+      "name": "Set Up Camp"
+    },
+    {
+      "workshopId": "3232415388",
+      "packageId": "ray1203.simplecamerasetting",
+      "name": "SimpleCameraSetting"
+    },
+    {
+      "workshopId": "3171013935",
+      "packageId": "zal.smallhotspring",
+      "name": "Small Hot Spring (Continued)"
+    },
+    {
+      "workshopId": "3261302741",
+      "packageId": "mlie.smarterdeconstructionandmining",
+      "name": "Smarter Deconstruction and Mining (Continued)"
+    },
+    {
+      "workshopId": "738063560",
+      "packageId": "sun.reducer",
+      "name": "Sun Lamp Power"
+    },
+    {
+      "workshopId": "3509488682",
+      "packageId": "orion.therapy",
+      "name": "Therapy (Continued)"
+    },
+    {
+      "workshopId": "725747149",
+      "packageId": "gt.sam.tilledsoil",
+      "name": "Tilled Soil"
+    },
+    {
+      "workshopId": "2683622537",
+      "packageId": "hobtook.tradeui",
+      "name": "Trade UI Revised"
+    },
+    {
+      "workshopId": "2873494547",
+      "packageId": "superniquito.traiticons",
+      "name": "Trait and Backstory Icons"
+    },
+    {
+      "workshopId": "3647618250",
+      "packageId": "ferny.triumphantresearch",
+      "name": "Triumphant Research"
+    },
+    {
+      "workshopId": "3808739466",
+      "packageId": "keno.tuckedfurniture",
+      "name": "Tucked Furniture"
+    },
+    {
+      "workshopId": "3396308787",
+      "packageId": "mlie.usethisinstead",
+      "name": "Use This Instead"
+    },
+    {
+      "workshopId": "2288125657",
+      "packageId": "vanillaexpanded.achievements",
+      "name": "Vanilla Achievements Expanded"
+    },
+    {
+      "workshopId": "2871933948",
+      "packageId": "vanillaexpanded.vanillaanimalsexpanded",
+      "name": "Vanilla Animals Expanded"
+    },
+    {
+      "workshopId": "2858079457",
+      "packageId": "vanillaexpanded.vaeroy",
+      "name": "Vanilla Animals Expanded — Royal Animals"
+    },
+    {
+      "workshopId": "2962126499",
+      "packageId": "vanillaexpanded.vaewaste",
+      "name": "Vanilla Animals Expanded — Waste Animals"
+    },
+    {
+      "workshopId": "3342412435",
+      "packageId": "vanillaexpanded.vanomalyeinsanity",
+      "name": "Vanilla Anomaly Expanded - Insanity"
+    },
+    {
+      "workshopId": "2521176396",
+      "packageId": "vanillaexpanded.vaeaccessories",
+      "name": "Vanilla Apparel Expanded — Accessories"
+    },
+    {
+      "workshopId": "3268401022",
+      "packageId": "vanillaexpanded.vanillaaspirationsexpanded",
+      "name": "Vanilla Aspirations Expanded"
+    },
+    {
+      "workshopId": "2775017012",
+      "packageId": "vanillaexpanded.backgrounds",
+      "name": "Vanilla Backgrounds Expanded"
+    },
+    {
+      "workshopId": "2861806869",
+      "packageId": "vanillaexpanded.vanillabackstoriesexpanded",
+      "name": "Vanilla Backstories Expanded"
+    },
+    {
+      "workshopId": "3209927822",
+      "packageId": "vanillaexpanded.basegeneration",
+      "name": "Vanilla Base Generation Expanded"
+    },
+    {
+      "workshopId": "2193152410",
+      "packageId": "vanillaexpanded.vbookse",
+      "name": "Vanilla Books Expanded"
+    },
+    {
+      "workshopId": "2186560858",
+      "packageId": "vanillaexpanded.vbrewe",
+      "name": "Vanilla Brewing Expanded"
+    },
+    {
+      "workshopId": "2275449762",
+      "packageId": "vanillaexpanded.vbrewecandt",
+      "name": "Vanilla Brewing Expanded - Coffees and Teas"
+    },
+    {
+      "workshopId": "2792917473",
+      "packageId": "vanillaexpanded.vchemfuele",
+      "name": "Vanilla Chemfuel Expanded"
+    },
+    {
+      "workshopId": "2134308519",
+      "packageId": "vanillaexpanded.vcooke",
+      "name": "Vanilla Cooking Expanded"
+    },
+    {
+      "workshopId": "3455694362",
+      "packageId": "vanillaexpanded.vcookehaute",
+      "name": "Vanilla Cooking Expanded - Haute"
+    },
+    {
+      "workshopId": "2134312965",
+      "packageId": "vanillaexpanded.vcookestews",
+      "name": "Vanilla Cooking Expanded - Stews"
+    },
+    {
+      "workshopId": "2158539170",
+      "packageId": "vanillaexpanded.vcookesushi",
+      "name": "Vanilla Cooking Expanded - Sushi"
+    },
+    {
+      "workshopId": "1938420742",
+      "packageId": "vanillaexpanded.vee",
+      "name": "Vanilla Events Expanded"
+    },
+    {
+      "workshopId": "2023507013",
+      "packageId": "oskarpotocki.vanillafactionsexpanded.core",
+      "name": "Vanilla Expanded Framework"
+    },
+    {
+      "workshopId": "3025493377",
+      "packageId": "oskarpotocki.vfe.deserters",
+      "name": "Vanilla Factions Expanded - Deserters"
+    },
+    {
+      "workshopId": "2938820380",
+      "packageId": "oskarpotocki.vfe.empire",
+      "name": "Vanilla Factions Expanded - Empire"
+    },
+    {
+      "workshopId": "3444347874",
+      "packageId": "oskarpotocki.vfe.medieval2",
+      "name": "Vanilla Factions Expanded - Medieval 2"
+    },
+    {
+      "workshopId": "2052918119",
+      "packageId": "oskarpotocki.vanillafactionsexpanded.settlersmodule",
+      "name": "Vanilla Factions Expanded - Settlers"
+    },
+    {
+      "workshopId": "3079786283",
+      "packageId": "oskarpotocki.vfe.tribals",
+      "name": "Vanilla Factions Expanded - Tribals"
+    },
+    {
+      "workshopId": "3662471742",
+      "packageId": "aliza.vanillafiremodes",
+      "name": "Vanilla Fire Modes"
+    },
+    {
+      "workshopId": "1914064942",
+      "packageId": "vanillaexpanded.vcef",
+      "name": "Vanilla Fishing Expanded"
+    },
+    {
+      "workshopId": "2468543398",
+      "packageId": "vanillaexpanded.vcefaddon",
+      "name": "Vanilla Fishing Expanded - Fishing Treasures AddOn"
+    },
+    {
+      "workshopId": "3334272487",
+      "packageId": "vanillaexpanded.vanillafoodvarietyexpanded",
+      "name": "Vanilla Food Variety Expanded"
+    },
+    {
+      "workshopId": "1718190143",
+      "packageId": "vanillaexpanded.vfecore",
+      "name": "Vanilla Furniture Expanded"
+    },
+    {
+      "workshopId": "2608762624",
+      "packageId": "vanillaexpanded.vfearchitect",
+      "name": "Vanilla Furniture Expanded - Architect"
+    },
+    {
+      "workshopId": "1968134023",
+      "packageId": "vanillaexpanded.vfeart",
+      "name": "Vanilla Furniture Expanded - Art"
+    },
+    {
+      "workshopId": "3686924415",
+      "packageId": "vanillaexpanded.vfefactory",
+      "name": "Vanilla Furniture Expanded - Factory"
+    },
+    {
+      "workshopId": "1957158779",
+      "packageId": "vanillaexpanded.vfefarming",
+      "name": "Vanilla Furniture Expanded - Farming"
+    },
+    {
+      "workshopId": "1718191613",
+      "packageId": "vanillaexpanded.vfemedical",
+      "name": "Vanilla Furniture Expanded - Medical Module"
+    },
+    {
+      "workshopId": "2062943477",
+      "packageId": "vanillaexpanded.vfepower",
+      "name": "Vanilla Furniture Expanded - Power"
+    },
+    {
+      "workshopId": "1880253632",
+      "packageId": "vanillaexpanded.vfeproduction",
+      "name": "Vanilla Furniture Expanded - Production"
+    },
+    {
+      "workshopId": "2102143149",
+      "packageId": "vanillaexpanded.vfepropsanddecor",
+      "name": "Vanilla Furniture Expanded - Props and Decor"
+    },
+    {
+      "workshopId": "1845154007",
+      "packageId": "vanillaexpanded.vfesecurity",
+      "name": "Vanilla Furniture Expanded - Security"
+    },
+    {
+      "workshopId": "2028381079",
+      "packageId": "vanillaexpanded.vfespacer",
+      "name": "Vanilla Furniture Expanded - Spacer Module"
+    },
+    {
+      "workshopId": "2801160906",
+      "packageId": "vanillaexpanded.vgeneticse",
+      "name": "Vanilla Genetics Expanded"
+    },
+    {
+      "workshopId": "3609835606",
+      "packageId": "vanillaexpanded.gravship",
+      "name": "Vanilla Gravship Expanded - Chapter 1"
+    },
+    {
+      "workshopId": "3799737423",
+      "packageId": "vanillaexpanded.gravship2",
+      "name": "Vanilla Gravship Expanded - Chapter 2"
+    },
+    {
+      "workshopId": "1888705256",
+      "packageId": "vanillaexpanded.vhe",
+      "name": "Vanilla Hair Expanded"
+    },
+    {
+      "workshopId": "2877699803",
+      "packageId": "vanillaexpanded.helixiengas",
+      "name": "Vanilla Helixien Gas Expanded"
+    },
+    {
+      "workshopId": "2720631512",
+      "packageId": "vanillaexpanded.ideo.dryads",
+      "name": "Vanilla Ideology Expanded - Dryads"
+    },
+    {
+      "workshopId": "2567387768",
+      "packageId": "vanillaexpanded.viehar",
+      "name": "Vanilla Ideology Expanded - Hats and Rags"
+    },
+    {
+      "workshopId": "2636329500",
+      "packageId": "vanillaexpanded.vmemese",
+      "name": "Vanilla Ideology Expanded - Memes and Structures"
+    },
+    {
+      "workshopId": "2564895018",
+      "packageId": "vanillaexpanded.ideo.relicsandartifacts",
+      "name": "Vanilla Ideology Expanded - Relics and Artifacts"
+    },
+    {
+      "workshopId": "3656316229",
+      "packageId": "vanillaexpanded.vexploratione",
+      "name": "Vanilla Landmarks Expanded"
+    },
+    {
+      "workshopId": "2920385763",
+      "packageId": "vanillaexpanded.vnutriente",
+      "name": "Vanilla Nutrient Paste Expanded"
+    },
+    {
+      "workshopId": "2688941031",
+      "packageId": "vanillaexpanded.outposts",
+      "name": "Vanilla Outposts Expanded"
+    },
+    {
+      "workshopId": "2873841790",
+      "packageId": "mrhydralisk.voeadditionaloutposts",
+      "name": "Vanilla Outposts Expanded: Additional Outposts"
+    },
+    {
+      "workshopId": "3006726393",
+      "packageId": "mrhydralisk.voedeliverylogistics",
+      "name": "Vanilla Outposts Expanded: Delivery Logistics"
+    },
+    {
+      "workshopId": "2915686437",
+      "packageId": "mrhydralisk.voepowergrid",
+      "name": "Vanilla Outposts Expanded: Power Grid"
+    },
+    {
+      "workshopId": "3002936071",
+      "packageId": "mrhydralisk.voeprisonerpatch",
+      "name": "Vanilla Outposts Expanded: Prisoner Patch"
+    },
+    {
+      "workshopId": "2826922787",
+      "packageId": "vanillaexpanded.vpersonaweaponse",
+      "name": "Vanilla Persona Weapons Expanded"
+    },
+    {
+      "workshopId": "2134308522",
+      "packageId": "vanillaexpanded.vplantse",
+      "name": "Vanilla Plants Expanded"
+    },
+    {
+      "workshopId": "3748351639",
+      "packageId": "vanillaexpanded.vpeflowers",
+      "name": "Vanilla Plants Expanded - Flowers"
+    },
+    {
+      "workshopId": "2748889667",
+      "packageId": "vanillaexpanded.vplantsemore",
+      "name": "Vanilla Plants Expanded - More Plants"
+    },
+    {
+      "workshopId": "3006389281",
+      "packageId": "vanillaexpanded.vplantsemushrooms",
+      "name": "Vanilla Plants Expanded - Mushrooms"
+    },
+    {
+      "workshopId": "2198652536",
+      "packageId": "vanillaexpanded.vplantsesucculents",
+      "name": "Vanilla Plants Expanded - Succulents"
+    },
+    {
+      "workshopId": "2842502659",
+      "packageId": "vanillaexpanded.vpsycastse",
+      "name": "Vanilla Psycasts Expanded"
+    },
+    {
+      "workshopId": "2990596478",
+      "packageId": "vanillaexpanded.vpe.hemosage",
+      "name": "Vanilla Psycasts Expanded - Hemosage"
+    },
+    {
+      "workshopId": "3033779606",
+      "packageId": "vanillaexpanded.vpe.puppeteer",
+      "name": "Vanilla Psycasts Expanded - Puppeteer"
+    },
+    {
+      "workshopId": "3618306875",
+      "packageId": "vanillaquestsexpanded.ancients",
+      "name": "Vanilla Quests Expanded - Ancients"
+    },
+    {
+      "workshopId": "3461526070",
+      "packageId": "vanillaquestsexpanded.cryptoforge",
+      "name": "Vanilla Quests Expanded - Cryptoforge"
+    },
+    {
+      "workshopId": "3497226454",
+      "packageId": "vanillaquestsexpanded.deadlife",
+      "name": "Vanilla Quests Expanded - Deadlife"
+    },
+    {
+      "workshopId": "3411401573",
+      "packageId": "vanillaquestsexpanded.generator",
+      "name": "Vanilla Quests Expanded - The Generator"
+    },
+    {
+      "workshopId": "2963116383",
+      "packageId": "vanillaracesexpanded.sanguophage",
+      "name": "Vanilla Races Expanded - Sanguophage"
+    },
+    {
+      "workshopId": "3155781848",
+      "packageId": "vanillaexpanded.recycling",
+      "name": "Vanilla Recycling Expanded"
+    },
+    {
+      "workshopId": "3400246558",
+      "packageId": "vanillaexpanded.skills",
+      "name": "Vanilla Skills Expanded"
+    },
+    {
+      "workshopId": "2439736083",
+      "packageId": "vanillaexpanded.vanillasocialinteractionsexpanded",
+      "name": "Vanilla Social Interactions Expanded"
+    },
+    {
+      "workshopId": "3202046258",
+      "packageId": "vanillaexpanded.temperature",
+      "name": "Vanilla Temperature Expanded"
+    },
+    {
+      "workshopId": "2016436324",
+      "packageId": "vanillaexpanded.vtexe",
+      "name": "Vanilla Textures Expanded"
+    },
+    {
+      "workshopId": "2493234474",
+      "packageId": "vanillaexpanded.vtexvariations",
+      "name": "Vanilla Textures Expanded - Variations"
+    },
+    {
+      "workshopId": "2785616901",
+      "packageId": "vanillaexpanded.vanillatradingexpanded",
+      "name": "Vanilla Trading Expanded"
+    },
+    {
+      "workshopId": "2296404655",
+      "packageId": "vanillaexpanded.vanillatraitsexpanded",
+      "name": "Vanilla Traits Expanded"
+    },
+    {
+      "workshopId": "3014906877",
+      "packageId": "oskarpotocki.vanillavehiclesexpanded",
+      "name": "Vanilla Vehicles Expanded"
+    },
+    {
+      "workshopId": "3047892432",
+      "packageId": "oskarpotocki.vanillavehiclesexpandedtier3",
+      "name": "Vanilla Vehicles Expanded - Tier 3"
+    },
+    {
+      "workshopId": "3302208420",
+      "packageId": "oskarpotocki.vanillavehiclesexpandedupgrades",
+      "name": "Vanilla Vehicles Expanded - Upgrades"
+    },
+    {
+      "workshopId": "2454918552",
+      "packageId": "vanillaexpanded.vwetb",
+      "name": "Vanilla Weapons Expanded - Tribal"
+    },
+    {
+      "workshopId": "3014915404",
+      "packageId": "smashphil.vehicleframework",
+      "name": "Vehicle Framework"
+    },
+    {
+      "workshopId": "3535955435",
+      "packageId": "ninagoblin.visitsettlements",
+      "name": "Visit Settlements"
+    },
+    {
+      "workshopId": "1886150617",
+      "packageId": "won2.hair",
+      "name": "Won hair_women"
+    },
+    {
+      "workshopId": "3821140192",
+      "packageId": "com.yayo.yayoani.continued.briana17",
+      "name": "Yayo Animation 1.7 + Tick Fix"
+    },
+    {
+      "workshopId": "3526957922",
+      "packageId": "frozensnowfox.betterexplorationloot",
+      "name": "[FSF] Better Exploration Loot"
+    },
+    {
+      "workshopId": "1508341791",
+      "packageId": "frozensnowfox.filthvanisheswithrainandtime",
+      "name": "[FSF] Filth Vanishes With Rain And Time"
+    },
+    {
+      "workshopId": "2763411067",
+      "packageId": "harkon.veaddon.vanillaexpandedextraembrasures",
+      "name": "[HRK] Vanilla Expanded Extra Embrasures"
+    },
+    {
+      "workshopId": "1635901197",
+      "packageId": "nals.facialanimation",
+      "name": "[NL] Facial Animation - WIP"
+    },
+    {
+      "workshopId": "3789304104",
+      "packageId": "sbz.bookcase",
+      "name": "[sbz] Bookcase"
+    },
+    {
+      "workshopId": "3486264784",
+      "packageId": "sbz.neatstoragefridge",
+      "name": "[sbz] Fridge"
+    },
+    {
+      "workshopId": "3416243474",
+      "packageId": "sbz.neatstorage",
+      "name": "[sbz] Neat Storage"
+    },
+    {
+      "workshopId": "3484671309",
+      "packageId": "sbz.neatstorageworkbenchshelf",
+      "name": "[sbz] Workbench Shelf"
+    }
+  ],
+  "loadOrder": [
+    "ludeon.rimworld",
+    "brrainz.harmony",
+    "ilyvion.loadingprogress",
+    "vanillaexpanded.backgrounds",
+    "adaptive.storage.framework",
+    "unlimitedhugs.hugslib",
+    "smashphil.vehicleframework",
+    "oskarpotocki.vanillafactionsexpanded.core",
+    "frozensnowfox.filthvanisheswithrainandtime",
+    "nals.facialanimation",
+    "sbz.bookcase",
+    "sbz.neatstoragefridge",
+    "sbz.neatstorage",
+    "sbz.neatstorageworkbenchshelf",
+    "echofoxtrot.acceptablebarracks",
+    "brrainz.achtung",
+    "adaptive.primitivestorage",
+    "worldleader.allowtool",
+    "xmb.ancienturbanruins.mo",
+    "luved.animaltraits",
+    "com.bymarcin.architecticons",
+    "mrk.architectmenuoptimizer",
+    "ziom.arsenalcore",
+    "defi.autocutblight",
+    "nephlite.advexplosions",
+    "chaoticenrico.bettertrees",
+    "darknote.bunkbeds",
+    "orion.cashregister",
+    "kt.chillout",
+    "ih.clean.textures.soil",
+    "caesarv6.damageindicators",
+    "kt.prioritizeresearch",
+    "telardo.dragselect",
+    "dubwise.dubsbadhygiene",
+    "dubwise.dubsmintmenus",
+    "dubwise.dubsmintminimap",
+    "dubwise.rimatomics",
+    "dubwise.dubsskylights",
+    "yeffscry.fallout3radiosongs",
+    "yeffscry.fallout3soundtrack",
+    "emoeco.mod.fo4musicpack",
+    "yeffscry.fallout4soundtrack",
+    "yeffscry.falloutnvradiosongs",
+    "onesandzeros.falloutmusic",
+    "rick.fcp.core.tools",
+    "fip.robco",
+    "telefonmast.graphicssettings",
+    "andromeda.helpmebuild",
+    "adamas.hospital",
+    "jaxe.bubbles",
+    "juanlopez2008.lightsout",
+    "m00nl1ght.mappreview",
+    "andromeda.milkyway",
+    "rabiosus.minesight",
+    "haplo.miscellaneous.training",
+    "mlie.morefactioninteraction",
+    "masterpnj.multidoctor",
+    "andromeda.niceinventorytab",
+    "andromeda.niceplantsmenu",
+    "nightmare.core",
+    "unon.noburnmetal",
+    "sze.pickupandhaul.1.7",
+    "dawnsglow.qualcolor",
+    "reel.expanded.storage",
+    "memegoddess.replacestuff",
+    "chaoticenrico.researchpapers",
+    "kathanon.researchqueue",
+    "dubwise.rimefeller",
+    "font.rimesis",
+    "rimsenal.hair",
+    "memegoddess.runandgun",
+    "alias.setupcamp",
+    "ray1203.simplecamerasetting",
+    "mlie.smarterdeconstructionandmining",
+    "sun.reducer",
+    "orion.therapy",
+    "hobtook.tradeui",
+    "superniquito.traiticons",
+    "ferny.triumphantresearch",
+    "keno.tuckedfurniture",
+    "mlie.usethisinstead",
+    "vanillaexpanded.achievements",
+    "vanillaexpanded.vanillaanimalsexpanded",
+    "vanillaexpanded.vaeroy",
+    "vanillaexpanded.vaewaste",
+    "vanillaexpanded.vanomalyeinsanity",
+    "vanillaexpanded.vaeaccessories",
+    "vanillaexpanded.vanillaaspirationsexpanded",
+    "vanillaexpanded.vanillabackstoriesexpanded",
+    "vanillaexpanded.basegeneration",
+    "vanillaexpanded.vbookse",
+    "vanillaexpanded.vbrewe",
+    "vanillaexpanded.vee",
+    "oskarpotocki.vfe.empire",
+    "oskarpotocki.vfe.medieval2",
+    "oskarpotocki.vanillafactionsexpanded.settlersmodule",
+    "oskarpotocki.vfe.tribals",
+    "aliza.vanillafiremodes",
+    "vanillaexpanded.vanillafoodvarietyexpanded",
+    "vanillaexpanded.vfecore",
+    "vanillaexpanded.vfearchitect",
+    "vanillaexpanded.vfeart",
+    "vanillaexpanded.vfefactory",
+    "vanillaexpanded.vfefarming",
+    "vanillaexpanded.vfemedical",
+    "vanillaexpanded.vfepower",
+    "vanillaexpanded.vfeproduction",
+    "vanillaexpanded.vfepropsanddecor",
+    "vanillaexpanded.vfesecurity",
+    "vanillaexpanded.vfespacer",
+    "vanillaexpanded.gravship",
+    "vanillaexpanded.vhe",
+    "vanillaexpanded.helixiengas",
+    "vanillaexpanded.ideo.dryads",
+    "vanillaexpanded.viehar",
+    "vanillaexpanded.ideo.relicsandartifacts",
+    "vanillaexpanded.vexploratione",
+    "vanillaexpanded.vnutriente",
+    "vanillaexpanded.outposts",
+    "vanillaexpanded.vplantse",
+    "vanillaexpanded.vpeflowers",
+    "vanillaexpanded.vplantsesucculents",
+    "vanillaquestsexpanded.ancients",
+    "vanillaquestsexpanded.cryptoforge",
+    "vanillaquestsexpanded.deadlife",
+    "vanillaquestsexpanded.generator",
+    "vanillaracesexpanded.sanguophage",
+    "vanillaexpanded.recycling",
+    "vanillaexpanded.skills",
+    "vanillaexpanded.vanillasocialinteractionsexpanded",
+    "vanillaexpanded.temperature",
+    "vanillaexpanded.vanillatradingexpanded",
+    "vanillaexpanded.vanillatraitsexpanded",
+    "oskarpotocki.vanillavehiclesexpanded",
+    "vanillaexpanded.vwetb",
+    "ninagoblin.visitsettlements",
+    "won2.hair",
+    "com.yayo.yayoani.continued.briana17",
+    "ziom.arsenalfalloutnv",
+    "atlas.fallouttraits",
+    "rick.fcp.animals",
+    "rick.fcp.energyweapons",
+    "rick.fcp.explosiveweapons",
+    "rick.fcp.lore",
+    "rick.fcp.meleeweapons",
+    "rick.fcp.nukacola",
+    "rick.fcp.plants",
+    "rick.fcp.powerarmor",
+    "rick.fcp.prewarfood",
+    "rick.fcp.unarmedweapons",
+    "fip.futuretec",
+    "orion.gastronomy",
+    "orion.hospitality",
+    "lwm.deepstorage",
+    "nightmare.museums",
+    "andromeda.nicehealthtab",
+    "gt.sam.tilledsoil",
+    "vanillaexpanded.vbrewecandt",
+    "vanillaexpanded.vchemfuele",
+    "vanillaexpanded.vcooke",
+    "oskarpotocki.vfe.deserters",
+    "vanillaexpanded.vcef",
+    "vanillaexpanded.gravship2",
+    "mrhydralisk.voeadditionaloutposts",
+    "mrhydralisk.voeprisonerpatch",
+    "vanillaexpanded.vpersonaweaponse",
+    "vanillaexpanded.vplantsemore",
+    "vanillaexpanded.vplantsemushrooms",
+    "vanillaexpanded.vpsycastse",
+    "vanillaexpanded.vtexe",
+    "vanillaexpanded.vtexvariations",
+    "oskarpotocki.vanillavehiclesexpandedtier3",
+    "oskarpotocki.vanillavehiclesexpandedupgrades",
+    "frozensnowfox.betterexplorationloot",
+    "astryl.asabovesobelow2",
+    "rick.fcp.ballisticweapons",
+    "rick.fcp.chems",
+    "rick.fcp.institute",
+    "rick.fcp.wastelandfood",
+    "fip.corvega",
+    "fip.poseidon",
+    "fip.repconn",
+    "adamas.hospitalitycasino",
+    "adamas.hospitalityspa",
+    "adamas.storefront",
+    "adamas.vendingmachines",
+    "gondragon.mechanoidwaiter",
+    "rebuild.cotr.doorsandcorners",
+    "forti.rimmarket",
+    "zal.spaceports",
+    "zal.smallhotspring",
+    "vanillaexpanded.vcookehaute",
+    "vanillaexpanded.vcookestews",
+    "vanillaexpanded.vcookesushi",
+    "vanillaexpanded.vcefaddon",
+    "vanillaexpanded.vgeneticse",
+    "vanillaexpanded.vmemese",
+    "mrhydralisk.voepowergrid",
+    "vanillaexpanded.vpe.hemosage",
+    "vanillaexpanded.vpe.puppeteer",
+    "harkon.veaddon.vanillaexpandedextraembrasures",
+    "nightmare.aquariums",
+    "rick.fcp.legion",
+    "rick.fcp.coa",
+    "rick.fcp.greatkhans",
+    "rick.fcp.enclave",
+    "rick.fcp.railroad",
+    "rick.fcp.wastelanders",
+    "fip.hubris",
+    "ferny.progressioneducation",
+    "mrhydralisk.voedeliverylogistics",
+    "rick.fcp.bos",
+    "rick.fcp.ghouls",
+    "ferny.progressionhospitality",
+    "ferny.betterarchitect",
+    "rick.fcp.followers",
+    "rick.fcp.ncr",
+    "rick.fcp.markedmen",
+    "rick.fcp.raiders",
+    "arsenalnv.fcp.fip.patch",
+    "rick.fcp.slavers",
+    "fip.hhtools",
+    "fip.arktos",
+    "fip.greenway",
+    "fip.lucky38",
+    "fip.westtek",
+    "fip.sunset",
+    "fip.whitespring",
+    "fip.donaustahl",
+    "dubwise.dubsperformanceanalyzer.steam",
+    "ludeon.rimworld.anomaly",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.odyssey",
+    "ludeon.rimworld.royalty"
+  ],
+  "createdAt": "2026-12-07T01:49:51.071Z",
+  "updatedAt": "2026-12-07T01:49:51.071Z"
+}

@@ -8,14 +8,16 @@ There is no server behind it: GitHub holds the packs, the votes and the
 
 You do this from RIMU, not from GitHub.
 
-1. Open the instance you want to share and press **Share link**. RIMU creates a
-   link that contains the list.
-2. Press **Post to the shared list**. The submission form opens with that link
-   already filled in.
-3. Submit it. The form is an issue, and the repository checks the link with the
-   same rules RIMU uses on import. If it passes, the pack is written to
-   `packs/<your-login>/` and the issue is closed with a reply. If it fails, the
-   reply says why and nothing is added.
+1. Open the instance you want to share and press **Share link**. RIMU builds
+   the list.
+2. Press **Post to the shared list**. RIMU uploads that list as a private gist
+   on your own GitHub account and opens this repository's submission form with
+   the gist's raw address already filled in. Posting is a write to GitHub, so it
+   needs a token with the gist permission in RIMU's settings.
+3. Submit the form. The repository checks the document with the same rules
+   RIMU uses on import. If it passes, the pack is written to `packs/<your-login>/`
+   and the issue is closed with a reply. If it fails, the reply says why and
+   nothing is added.
 
 There is no review queue: a submission that passes the checks is listed.
 Pull requests are never merged, so nobody can change or delete someone else's

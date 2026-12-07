@@ -172,7 +172,49 @@ function parseDocument(text) {
   return { name: name.slice(0, 120) };
 }
 
+/**
+ * Fail early, in words the submitter can act on, when the workflow cannot push.
+ *
+ * Without this the job spends the submitter's link, validates the pack, and
+ * only dies at `git push` with a raw 403. The repository setting overrides the
+ * workflow's own `contents: write`.
+ */
+async function assertCanWrite() {
+  const repo = String(process.env.GITHUB_REPOSITORY ?? '').trim();
+  const token = String(process.env.GITHUB_TOKEN ?? '').trim();
+  if (!repo || !token) return; // Running outside Actions.
+
+  let response;
+  try {
+    response = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'User-Agent': USER_AGENT,
+        Authorization: `Bearer ${token}`,
+      },
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (error) {
+    throw new Error(
+      `Could not ask GitHub whether the workflow may push: ${describeFetchError(error)}.`
+    );
+  }
+  if (!response.ok) {
+    throw new Error(
+      `GitHub answered HTTP ${response.status} while checking the workflow's write access.`
+    );
+  }
+  const body = await response.json();
+  if (body?.permissions && body.permissions.push !== true) {
+    throw new Error(
+      'This repository does not let the workflow write, so nothing could be saved. Set Settings → Actions → General → Workflow permissions to "Read and write", then reopen this issue.'
+    );
+  }
+}
+
 async function main() {
+  await assertCanWrite();
+
   const author = String(process.env.AUTHOR ?? '').trim();
   if (!/^[A-Za-z0-9-]{1,39}$/.test(author)) {
     throw new Error('The issue author is not a GitHub user name.');

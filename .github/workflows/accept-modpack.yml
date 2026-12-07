@@ -75,6 +75,8 @@ jobs:
           AUTHOR: ${{ steps.read.outputs.author }}
           ISSUE: ${{ steps.read.outputs.issue }}
           DOCUMENT: ${{ runner.temp }}/pack.json
+          # Used to check that this workflow may push before anything is read.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/accept-submission.mjs
 
       - name: Commit
